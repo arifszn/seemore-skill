@@ -212,10 +212,10 @@ import books from "./books.json";
 ```
 
 - **Search doesn't see generated text.** Text that comes from a variable, a data file or inside a component is on the page but not in the search index. Put text people will search for in the page itself, or pass it between the tags: `<Box>This is indexed.</Box>`.
-- **Markdown between tags needs a blank line** after the opening tag and before the closing one.
+- **Put lists and headings between tags on their own lines.** `<Box>- item</Box>` shows the dash literally. Inline Markdown such as `**bold**` works on the same line as the tag.
 - **Style with inline `style`**, or with the `css` option in the config. Don't count on Tailwind classes: one that seemore doesn't already use has no CSS behind it.
 - **Use the theme's colours**, so the component follows light, dark and any preset: `--color-fd-background`, `--color-fd-foreground`, `--color-fd-card`, `--color-fd-border`, `--color-fd-muted`, `--color-fd-muted-foreground`, `--color-fd-primary`, `--color-fd-primary-foreground`, `--color-fd-accent`, `--color-fd-success`, `--color-fd-warning`, `--color-fd-error`, `--color-fd-info`.
-- **`react` is the only package that is always there.** Importing another one, such as `lucide-react`, fails the build unless it is installed in the user's project. Don't install one without asking.
+- **Rely on `react` only.** Importing a package such as `lucide-react` fails the build unless it is installed in the user's project; don't install one without asking. `fumadocs-ui` happens to resolve because seemore uses it internally, which a seemore update can change.
 
 ## Editing someone else's content
 
