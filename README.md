@@ -20,7 +20,7 @@ You run no commands yourself. Publishing can need a one-time login to the host o
 - **Starts where your files are**: no project to create, no `docs/` layout to adopt, nothing moved or rewritten.
 - **Runs a live preview**: pages, navigation and search update as files change, and you can double-click any paragraph to fix its text.
 - **Writes real content**: pages built from what you gave it, not placeholders.
-- **Knows the syntax**: `[[wikilinks]]`, Mermaid and D2 diagrams, alerts, code-block titles and diff markers, and which MDX components exist.
+- **Knows the syntax**: `[[wikilinks]]`, Mermaid and D2 diagrams, alerts, code-block titles and diff markers, the built-in MDX components, and how to write your own.
 - **Publishes it**: to GitHub Pages, Netlify, Cloudflare Pages, Surge or Vercel, with the base path set correctly, and optionally behind a password.
 - **Fixes its own errors**: build errors name a file, and the skill reads them instead of handing you a stack trace.
 

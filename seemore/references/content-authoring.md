@@ -127,7 +127,7 @@ List a WebM source before the MP4. VS Code's preview, including seemore's own ex
 
 ## Components
 
-An `.mdx` file can use these seven without importing anything. **There are no others.** Any other tag fails the build, naming the file and the component (fumadocs' `<Tabs>`, `<Accordions>` and `<Files>` included).
+An `.mdx` file can use these without importing anything. Any other component must be defined in the page or imported (see Custom components below), or the build fails, naming the file and the component. fumadocs' `<Tabs>`, `<Accordions>` and `<Files>` are not built in.
 
 | Component | What it is |
 | --- | --- |
@@ -172,6 +172,50 @@ pnpm add seemore
   </CodeBlockTab>
 </CodeBlockTabs>
 ````
+
+### Custom components
+
+Try Markdown and the built-in components first. Write your own when the page needs something they can't do, such as filtering a long list or a custom layout.
+
+Define it in the page with `export`, and import hooks from `react`:
+
+```mdx
+import { useState } from "react";
+
+# Reading list
+
+<BookFilter />
+
+export const books = [
+  { title: "Dune", read: true },
+  { title: "Emma", read: false },
+];
+
+export const BookFilter = () => {
+  const [unreadOnly, setUnreadOnly] = useState(false);
+  return (
+    <div style={{ padding: "16px", border: "1px solid var(--color-fd-border)", borderRadius: "12px", background: "var(--color-fd-card)" }}>
+      <button type="button" onClick={() => setUnreadOnly(!unreadOnly)}>{unreadOnly ? "Show all" : "Unread only"}</button>
+      {books.filter((b) => !unreadOnly || !b.read).map((b) => <p key={b.title}>{b.title}</p>)}
+    </div>
+  );
+};
+```
+
+Or keep it in a file next to the page, for a long component or one that several pages use. `.jsx`, `.tsx` and `.json` files all import by relative path:
+
+```mdx
+import { BookFilter } from "./book-filter.tsx";
+import books from "./books.json";
+
+<BookFilter books={books} />
+```
+
+- **Search doesn't see generated text.** Text that comes from a variable, a data file or inside a component is on the page but not in the search index. Put text people will search for in the page itself, or pass it between the tags: `<Box>This is indexed.</Box>`.
+- **Markdown between tags needs a blank line** after the opening tag and before the closing one.
+- **Style with inline `style`**, or with the `css` option in the config. Don't count on Tailwind classes: one that seemore doesn't already use has no CSS behind it.
+- **Use the theme's colours**, so the component follows light, dark and any preset: `--color-fd-background`, `--color-fd-foreground`, `--color-fd-card`, `--color-fd-border`, `--color-fd-muted`, `--color-fd-muted-foreground`, `--color-fd-primary`, `--color-fd-primary-foreground`, `--color-fd-accent`, `--color-fd-success`, `--color-fd-warning`, `--color-fd-error`, `--color-fd-info`.
+- **`react` is the only package that is always there.** Importing another one, such as `lucide-react`, fails the build unless it is installed in the user's project. Don't install one without asking.
 
 ## Editing someone else's content
 
