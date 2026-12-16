@@ -212,6 +212,8 @@ import books from "./books.json";
 ```
 
 - **Search doesn't see generated text.** Text that comes from a variable, a data file or inside a component is on the page but not in the search index. Put text people will search for in the page itself, or pass it between the tags: `<Box>This is indexed.</Box>`.
+- **Built-in components don't work inside your component's code.** `<Callout>` there fails with `Callout is not defined`. Pass it in from the page instead: `<Panel><Callout>…</Callout></Panel>`, with `Panel` rendering `children`.
+- **Interactivity is lost in `seemore export`.** The single HTML file keeps what the component first renders, but its buttons and state do nothing. They work in the preview and the built site.
 - **Put lists and headings between tags on their own lines.** `<Box>- item</Box>` shows the dash literally. Inline Markdown such as `**bold**` works on the same line as the tag.
 - **Style with inline `style`**, or with the `css` option in the config. Don't count on Tailwind classes: one that seemore doesn't already use has no CSS behind it.
 - **Use the theme's colours**, so the component follows light, dark and any preset: `--color-fd-background`, `--color-fd-foreground`, `--color-fd-card`, `--color-fd-border`, `--color-fd-muted`, `--color-fd-muted-foreground`, `--color-fd-primary`, `--color-fd-primary-foreground`, `--color-fd-accent`, `--color-fd-success`, `--color-fd-warning`, `--color-fd-error`, `--color-fd-info`.
